@@ -28,7 +28,7 @@ export default function ChooseGame() {
           <Link href="/" className="font-marquee text-2xl text-transparent bg-clip-text bg-gradient-to-r from-gold via-orange-400 to-secondary">
             Topic Tournaments
           </Link>
-          <Image src="/bracket.png" width={128} height={128} className="mx-auto my-4" alt="logo" />
+          <Image src="/bracket.svg" width={128} height={64} className="mx-auto my-4" alt="logo" />
           <h2 className="font-display text-2xl font-semibold mb-2 text-gold">Choose a Game</h2>
         </div>
 

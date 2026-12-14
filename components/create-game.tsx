@@ -72,7 +72,7 @@ export default function CreateGame() {
           <Link href="/" className="font-marquee text-2xl text-transparent bg-clip-text bg-gradient-to-r from-gold via-orange-400 to-secondary">
             Topic Tournaments
           </Link>
-          <Image src="/bracket.png" width={128} height={128} className="mx-auto my-4" alt="logo" />
+          <Image src="/bracket.svg" width={128} height={64} className="mx-auto my-4" alt="logo" />
           <h2 className="font-display text-2xl font-semibold mb-2 text-gold">Create Your Own Game</h2>
           {draftState === "loading" && <p className="text-muted animate-pulse">Loading your bracket…</p>}
           {draftState === "loaded" && <p className="text-muted">Here are your contenders. Edit anything, then start.</p>}

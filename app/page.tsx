@@ -30,10 +30,10 @@ export default function Home() {
 
         <motion.div className="w-32 h-32 mx-auto relative animate-float">
           <Image
-            src="/bracket.png"
+            src="/bracket.svg"
             alt="Bracket"
-            width={500}
-            height={300}
+            width={580}
+            height={290}
             className="w-auto h-auto"
           />
         </motion.div>
