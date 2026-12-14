@@ -28,18 +28,18 @@ export default function Home() {
           <MarqueeLights count={12} className="mt-4" />
         </div>
 
-        <motion.div className="w-32 h-32 mx-auto relative animate-float">
+        <motion.div className="w-[154px] aspect-[2/1] mx-auto relative animate-float">
           <Image
             src="/bracket.svg"
             alt="Bracket"
             width={580}
             height={290}
-            className="w-auto h-auto"
+            className="block w-full h-full"
           />
         </motion.div>
 
         <h2 className="text-xl sm:text-2xl font-medium text-muted">
-          Debate the best or worst of anything in tournament format
+          Debate the best and worst of anything, head to head so you know it&apos;s real.
         </h2>
 
         <div className="flex flex-col gap-4 max-w-xs mx-auto pt-4">

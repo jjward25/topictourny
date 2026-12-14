@@ -22,7 +22,7 @@ const bungee = Bungee({
 
 export const metadata: Metadata = {
   title: "Topic Tournaments",
-  description: "Debate the best or worst of anything in tournament format",
+  description: "Debate the best and worst of anything, head to head so you know it's real.",
 }
 
 export default function RootLayout({
