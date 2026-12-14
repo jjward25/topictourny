@@ -113,7 +113,7 @@ export default function RandomGame({ initialGame }: RandomGameProps) {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
           <Link href="/" className="font-marquee text-2xl text-transparent bg-clip-text bg-gradient-to-r from-gold via-orange-400 to-secondary">
-            The Bracket Game
+            Topic Tournaments
           </Link>
           <Image src="/bracket.png" width={128} height={128} className="mx-auto my-4" alt="logo" />
           <h2 className="font-display text-2xl font-semibold mb-2 text-gold">{game.category}</h2>

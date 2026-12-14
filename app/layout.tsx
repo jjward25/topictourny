@@ -21,7 +21,7 @@ const bungee = Bungee({
 })
 
 export const metadata: Metadata = {
-  title: "The Bracket Game",
+  title: "Topic Tournaments",
   description: "Debate the best or worst of anything in tournament format",
 }
 

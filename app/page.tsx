@@ -23,7 +23,7 @@ export default function Home() {
         <div className="rounded-3xl border-2 border-gold/30 bg-surface/60 shadow-spotlight px-4 py-8 sm:px-8">
           <MarqueeLights count={12} className="mb-4" />
           <h1 className="font-marquee text-4xl sm:text-6xl leading-tight bg-gradient-to-r from-gold via-orange-400 to-secondary bg-clip-text text-transparent [text-shadow:0_0_40px_rgba(255,200,51,0.35)]">
-            The Bracket Game
+            Topic Tournaments
           </h1>
           <MarqueeLights count={12} className="mt-4" />
         </div>
