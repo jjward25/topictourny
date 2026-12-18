@@ -17,6 +17,10 @@ export default function CreateGame() {
   const [draftId, setDraftId] = useState<string | null>(null)
   const [draftState, setDraftState] = useState<"none" | "loading" | "loaded" | "error">("none")
   const [starting, setStarting] = useState(false)
+  // Chat box: "I think Pete Rose is the best baseball player ever" → a researched bracket in the form below.
+  const [message, setMessage] = useState("")
+  const [building, setBuilding] = useState(false)
+  const [buildError, setBuildError] = useState("")
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("draft")
@@ -38,6 +42,32 @@ export default function CreateGame() {
     const newSeeds = [...seeds]
     newSeeds[index] = value
     setSeeds(newSeeds)
+  }
+
+  const buildFromChat = async (e?: React.FormEvent) => {
+    e?.preventDefault()
+    if (building || message.trim().length < 4) return
+    setBuilding(true)
+    setBuildError("")
+    try {
+      const res = await fetch("/api/suggest", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ message: message.trim() }),
+      })
+      const data = (await res.json().catch(() => ({}))) as { id?: string; title?: string; nominees?: string[]; error?: string }
+      if (!res.ok || !data.id || !data.title || data.nominees?.length !== 8) {
+        throw new Error(data.error || "Couldn't build that bracket. Try saying it another way, or fill it in below.")
+      }
+      setTitle(data.title)
+      setSeeds(data.nominees)
+      setDraftId(data.id)
+      setDraftState("loaded")
+    } catch (err) {
+      setBuildError(err instanceof Error ? err.message : "Couldn't build that bracket.")
+    } finally {
+      setBuilding(false)
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -79,6 +109,39 @@ export default function CreateGame() {
           {draftState === "error" && <p className="text-muted">Couldn&apos;t load that bracket. Fill it in yourself below.</p>}
         </div>
 
+        <form onSubmit={buildFromChat} className="space-y-3">
+          <label htmlFor="chat" className="block text-sm font-medium text-muted">
+            Tell us your pick and we&apos;ll research the rest of the bracket
+          </label>
+          <textarea
+            id="chat"
+            rows={3}
+            value={message}
+            maxLength={300}
+            onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault()
+                buildFromChat()
+              }
+            }}
+            placeholder="I think Pete Rose is the best baseball player ever. Along with Babe Ruth and Barry Bonds."
+            className={`${inputClasses} resize-none`}
+            disabled={building}
+          />
+          <Button type="submit" className="w-full" disabled={building || message.trim().length < 4}>
+            {building ? "Researching contenders…" : "Build My Bracket"}
+          </Button>
+          {building && <p className="text-center text-sm text-muted animate-pulse">Searching the web for worthy rivals. This takes about 15 seconds.</p>}
+          {buildError && <p className="text-center text-sm text-secondary">{buildError}</p>}
+        </form>
+
+        <div className="my-8 flex items-center gap-4 text-sm font-medium uppercase tracking-widest text-muted">
+          <span className="h-px flex-1 bg-white/15" />
+          or make your own game
+          <span className="h-px flex-1 bg-white/15" />
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="title" className="block text-sm font-medium text-muted">
@@ -112,7 +175,7 @@ export default function CreateGame() {
             ))}
           </div>
 
-          <Button type="submit" className="w-full" disabled={starting || draftState === "loading"}>
+          <Button type="submit" className="w-full" disabled={starting || building || draftState === "loading"}>
             {starting ? "Starting…" : "Start Game"}
           </Button>
         </form>

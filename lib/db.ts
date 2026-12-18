@@ -1,5 +1,6 @@
 // The game's database (MONGODB_URI / MONGODB_DB=topictourny), shared with the Nuthouse Media site.
-// `games`: every bracket. Drafts come from Nuthouse's "What do you want to debate?" form (AI-made);
+// `games`: every bracket. Drafts are AI-made: from Nuthouse's "What do you want to debate?" form
+// (source "nuthouse") or the Create page's chat box (source "chat");
 // a game becomes "started" when someone hits Start Game on the Create page. `rates`: request limits.
 import { MongoClient, ObjectId, type Collection } from "mongodb"
 
@@ -8,9 +9,9 @@ export interface GameDoc {
   title: string
   nominees: string[]
   status: "draft" | "started"
-  source: "nuthouse" | "create"
+  source: "nuthouse" | "create" | "chat"
   topic?: string
-  ai?: { title: string; nominees: string[]; model: string }
+  ai?: { title: string; nominees: string[]; model: string; named?: string[]; citations?: number }
   createdAt: Date
   startedAt?: Date
 }
