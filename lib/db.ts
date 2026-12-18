@@ -11,7 +11,7 @@ export interface GameDoc {
   status: "draft" | "started"
   source: "nuthouse" | "create" | "chat"
   topic?: string
-  ai?: { title: string; nominees: string[]; model: string; named?: string[]; citations?: number }
+  ai?: { title: string; nominees: string[]; model: string; named?: string[]; searched?: boolean }
   createdAt: Date
   startedAt?: Date
 }

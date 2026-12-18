@@ -6,7 +6,7 @@ import type { TinfoilAI } from "tinfoil"
 
 export const SUGGEST_MODEL = () => process.env.SUGGEST_MODEL?.trim() || "glm-5-3"
 
-export type Suggestion = { title: string; topic: string; named: string[]; nominees: string[]; citations: number }
+export type Suggestion = { title: string; topic: string; named: string[]; nominees: string[]; searched: boolean }
 
 /** Collapses whitespace and, if too long, cuts at the last whole word that fits. */
 export const tidy = (s: unknown, max: number) => {
@@ -70,7 +70,9 @@ export async function suggestBracket(client: TinfoilAI, message: string): Promis
     ...({ web_search_options: {} } as object),
   })
   const msg = research.choices?.[0]?.message
-  const citations = ((msg as { annotations?: unknown[] } | undefined)?.annotations ?? []).length
+  // A JSON-only reply carries no citations, so tell a search by its results: they add thousands of
+  // input tokens (the prompt alone is well under 1,000).
+  const searched = (research.usage?.prompt_tokens ?? 0) > 2500
   const raw = lastJson(msg?.content ?? "")
   if (!raw) throw new Error("research reply had no JSON")
 
@@ -82,7 +84,7 @@ export async function suggestBracket(client: TinfoilAI, message: string): Promis
   if (!title) throw new Error("research reply had no title")
 
   const needed = 8 - named.length
-  if (needed <= 0) return { title, topic, named, nominees: named.slice(0, 8), citations }
+  if (needed <= 0) return { title, topic, named, nominees: named.slice(0, 8), searched }
 
   const check = await client.chat.completions.create({
     model,
@@ -97,5 +99,5 @@ export async function suggestBracket(client: TinfoilAI, message: string): Promis
   const fill = candidates.filter((c) => kept.has(key(c))).slice(0, needed)
   if (fill.length < needed) throw new Error(`only ${fill.length} of ${needed} candidates passed the check`)
 
-  return { title, topic, named, nominees: [...named, ...fill], citations }
+  return { title, topic, named, nominees: [...named, ...fill], searched }
 }

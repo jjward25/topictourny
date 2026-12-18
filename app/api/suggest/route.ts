@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     status: "draft",
     source: "chat",
     topic: message,
-    ai: { title: s.title, nominees: s.nominees, model: SUGGEST_MODEL(), named: s.named, citations: s.citations },
+    ai: { title: s.title, nominees: s.nominees, model: SUGGEST_MODEL(), named: s.named, searched: s.searched },
     createdAt: new Date(),
   })
   return json({ id: insertedId.toHexString(), title: s.title, nominees: s.nominees })
